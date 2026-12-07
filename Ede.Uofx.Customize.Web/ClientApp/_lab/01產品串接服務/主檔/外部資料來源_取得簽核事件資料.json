@@ -1,0 +1,1 @@
+{"ProgramName":"[簽核事件]取得簽核事件資料","Descr":null,"Params":[{"SqlParam":"SignEvent","ParamName":"簽核事件","ParamType":3,"ParamSource":{"SourceType":2,"SourceOption1":null,"SourceOption2":null,"ConstValue":null}}],"ProgramType":1,"ApiUrl":"api/external/signEvent","Method":1,"ReturnValue":null,"SqlCmd":null,"Code":"TrainingAPI"}

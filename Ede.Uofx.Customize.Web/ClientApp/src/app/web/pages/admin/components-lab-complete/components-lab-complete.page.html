@@ -1,0 +1,299 @@
+<div class="uofx-layout has-sider">
+  <aside class="uofx-layout-sider left-panel fixed-290">
+    <ng-container *ngTemplateOutlet="tLeft"></ng-container>
+  </aside>
+
+  <div class="uofx-layout-content bg-white padding-vertical padding-horizontal-3x">
+    <div class="row">
+      <div class="padding-vertical-2x padding-left-2x col-12">
+        <uofx-breadcrumb [items]="breadCrumbItems"></uofx-breadcrumb>
+      </div>
+    </div>
+    <ng-container *ngTemplateOutlet="exampleContent"></ng-container>
+  </div>
+</div>
+
+<ng-template #tLeft>
+  <div class="uofx-layout height-100">
+    <div class="uofx-layout-header">
+      <h2 id="complete-menu-title" class="text-d-t3 font-weight-600 padding-2x" style="margin: 0">共用元件Lab(範例)</h2>
+      <div class="uofx-horizontal-divider" style="margin: 0"></div>
+    </div>
+    <div class="uofx-layout-content">
+      <p-menu [model]="menuItems" styleClass="bg-gr-50" ariaLabelledBy="complete-menu-title">
+        <ng-template let-item pTemplate="item">
+          <a class="p-menuitem-link" tabindex="-1" [class.selected]="selectedExample === item"
+            [attr.aria-current]="selectedExample === item ? 'true' : null" (click)="selectedExample = item">
+            <span class="u-list-text">{{ item.label }}</span>
+          </a>
+        </ng-template>
+      </p-menu>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #exampleContent>
+  <h2 class="text-d-t3 font-weight-600">{{ selectedExample.label }}</h2>
+
+  @switch (selectedExample.id) {
+  <!-- #region settings -->
+  @case ('login-user-info') {
+  <p>透過 <code>Settings.UserInfo</code> 取得目前登入者相關資訊</p>
+  <div class="fw-control">
+    <table class="width-100" aria-label="登入者資訊">
+      <tbody>
+        <tr>
+          <th scope="row">帳號</th>
+          <td>{{ userInfo.account }}</td>
+        </tr>
+        <tr>
+          <th scope="row">姓名</th>
+          <td>{{ userInfo.name }}</td>
+        </tr>
+        <tr>
+          <th scope="row">公司名稱</th>
+          <td>{{ userInfo.corpName }}</td>
+        </tr>
+        <tr>
+          <th scope="row">公司代號</th>
+          <td>{{ userInfo.corpCode }}</td>
+        </tr>
+        <tr>
+          <th scope="row">語系</th>
+          <td>{{ userInfo.culture }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  }
+  <!-- #endregion settings -->
+  <!-- #region button -->
+  @case ('button') {
+  <ul class="button-gallery" role="list" aria-label="按鈕樣式與屬性說明">
+    <li>
+      <uofx-button mode="u-btn-primary">
+        <uofx-icon uofName="mi-add" [uofSize]="15"></uofx-icon>
+        primary
+      </uofx-button>
+      <p><code>mode="u-btn-primary"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-second">second</uofx-button>
+      <p><code>mode="u-btn-second"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-third">third</uofx-button>
+      <p><code>mode="u-btn-third"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-negative">negative</uofx-button>
+      <p><code>mode="u-btn-negative"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-cancel">cancel</uofx-button>
+      <p><code>mode="u-btn-cancel"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-upload">upload</uofx-button>
+      <p><code>mode="u-btn-upload"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-empty">empty</uofx-button>
+      <p><code>mode="u-btn-empty"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-empty" [underline]="true">underline</uofx-button>
+      <p><code>mode="u-btn-empty"</code><br><code>[underline]="true"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-primary" [outlined]="true">outlined</uofx-button>
+      <p><code>mode="u-btn-primary"</code><br><code>[outlined]="true"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-third" [outlined]="true" pTooltip="選取">
+        <uofx-icon uofName="u-selector" uofColor="gb-500" [uofSize]="20" aria-hidden="true"></uofx-icon>
+      </uofx-button>
+      <p><code>mode="u-btn-third"</code><br><code>[outlined]="true"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-primary" [loading]="true">loading</uofx-button>
+      <p><code>mode="u-btn-primary"</code><br><code>[loading]="true"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-second" [smallSize]="true">smallSize</uofx-button>
+      <p><code>mode="u-btn-second"</code><br><code>[smallSize]="true"</code></p>
+    </li>
+    <li>
+      <uofx-button mode="u-btn-third" [disabled]="true">disabled</uofx-button>
+      <p><code>mode="u-btn-third"</code><br><code>[disabled]="true"</code></p>
+    </li>
+    <li>
+      <uofx-rounded-button iconName="mi-more-horiz" iconColor="gb-500" [iconSize]="20"
+        pTooltip="更多操作"></uofx-rounded-button>
+      <p><code>uofx-rounded-button</code></p>
+    </li>
+  </ul>
+  }
+  <!-- #endregion button -->
+  <!-- #region dialog -->
+  @case ('dialog') {
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">確認視窗</h3>
+    <uofx-button mode="u-btn-primary" (click)="openConfirmation()">開啟確認視窗</uofx-button>
+    <p role="status">視窗結果：{{ dialogResult || '尚未操作' }}</p>
+  </div>
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">自訂視窗內容</h3>
+    <p>用 <code>params</code> 傳入初始值，以 <code>afterClose</code> 取得回傳值。</p>
+    <uofx-button mode="u-btn-primary" (click)="openCustomDialog()">開啟自訂視窗</uofx-button>
+    <p role="status">回傳值：{{ customDialogResult ?? '尚無回傳值' }}</p>
+  </div>
+  }
+  <!-- #endregion dialog -->
+  <!-- #region date-picker -->
+  @case ('date-picker') {
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">日期變更：<code>(onChange)</code></h3>
+    <uofx-date-picker placeholder="選擇日期" (onChange)="onDateChange($event)" [(ngModel)]="date"></uofx-date-picker>
+    <p role="status"><code>$event.dateStr</code>：{{ dateChangeText || '尚未選擇' }}</p>
+  </div>
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">日期區間：<code>[range]="true"</code></h3>
+    <uofx-date-picker placeholder="選擇日期區間" [range]="true" [(ngModel)]="dateRange"></uofx-date-picker>
+  </div>
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">日期與時間：<code>[enableTime]="true"</code></h3>
+    <uofx-date-picker placeholder="選擇日期與時間" [enableTime]="true" [(ngModel)]="dateTime"></uofx-date-picker>
+  </div>
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">分鐘固定為 00：<code>[canSetMinute]="false"</code></h3>
+    <uofx-date-picker placeholder="選擇日期與小時" [enableTime]="true" [canSetMinute]="false"
+      [(ngModel)]="dateTimeWithoutMinutes"></uofx-date-picker>
+  </div>
+  }
+  <!-- #endregion date-picker -->
+  <!-- #region user-select -->
+  @case ('user-select') {
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">可選類型：<code>[types]</code></h3>
+    <p>顯示 <code>DeptEmployee</code>（部門人員）</p>
+    <uofx-user-select [corpId]="userInfo.corpId" [types]="userTypes" [(ngModel)]="selectedUserSet"></uofx-user-select>
+  </div>
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">停用：<code>[disabled]="true"</code></h3>
+    <uofx-user-select [corpId]="userInfo.corpId" [types]="userTypes" [disabled]="true"></uofx-user-select>
+  </div>
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">單選：<code>[multiple]="false"</code></h3>
+    <uofx-user-select [corpId]="userInfo.corpId" [types]="userTypes" [multiple]="false"
+      [(ngModel)]="singleUserSet"></uofx-user-select>
+  </div>
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">展開為人員：<code>[expandToUser]="true"</code></h3>
+    <p>選擇部門後，結果會展開為部門下的人員。</p>
+    <uofx-user-select [corpId]="userInfo.corpId" [types]="departmentTypes" [expandToUser]="true"
+      [(ngModel)]="expandedUserSet"></uofx-user-select>
+  </div>
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">純觀看模式：<code>uofx-user-select-view</code></h3>
+    <p>顯示第一個範例的選取結果，不提供編輯操作。</p>
+    <uofx-user-select-view [userSet]="selectedUserSet"></uofx-user-select-view>
+  </div>
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">取得 <code>UserSetModel</code></h3>
+    <p>輸入帳號與部門代號，取得的資料會填入上方第一個選人元件。</p>
+    <div class="margin-bottom">
+      <label for="components-lab-lookup-account" class="d-block">帳號</label>
+      <input id="components-lab-lookup-account" pInputText class="width-100" [(ngModel)]="lookupAccount">
+    </div>
+    <div class="margin-bottom">
+      <label for="components-lab-lookup-dept" class="d-block">部門代號</label>
+      <input id="components-lab-lookup-dept" pInputText class="width-100" [(ngModel)]="lookupDeptCode">
+    </div>
+    <uofx-button mode="u-btn-second" [loading]="userSetLoading" (click)="loadUserSet()">取得 UserSetModel</uofx-button>
+    @if (userSetError) {
+    <p role="alert">{{ userSetError }}</p>
+    }
+    @if (helperUserSet; as result) {
+    @if (!result.length) {
+    <p role="status">查無符合的選人資料。</p>
+    }
+    <pre class="model-preview">{{ result | json }}</pre>
+    }
+  </div>
+  }
+  <!-- #endregion user-select -->
+  <!-- #region file-upload -->
+  @case ('file-upload') {
+  <p>本範例只上傳到 UOFX 暫存區，不提交正式附件。</p>
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">單檔上傳</h3>
+    <uofx-file-upload [module]="'Plugin'" [pluginCode]="pluginCode" [allowMultiple]="false"
+      [allowExtensions]="attachmentExtensions" [(ngModel)]="fileGroup"></uofx-file-upload>
+  </div>
+  <div class="example-field">
+    <h3 class="text-14 font-weight-600">禁止下載原始檔：<code>[allowDownloadFile]="false"</code></h3>
+    <uofx-file-upload [module]="'Plugin'" [pluginCode]="pluginCode" [allowMultiple]="false" [allowDownloadFile]="false"
+      [allowExtensions]="attachmentExtensions" [(ngModel)]="noDownloadFileGroup"></uofx-file-upload>
+  </div>
+  }
+  <!-- #endregion file-upload -->
+  <!-- #region error-message -->
+  @case ('error-message') {
+  <h3 class="text-14 font-weight-600 margin-top-3x">共用驗證：<code>FormGroup</code></h3>
+  <p>第一個欄位為必填；第二個欄位也使用 <code>UofxValidators.notAllowedSpaceString</code> 拒絕只含空白的值。</p>
+  <form [formGroup]="validationForm" (ngSubmit)="validateForm()">
+    <div class="example-field">
+      <label>必填</label>
+      <input pInputText class="width-100" formControlName="requiredText">
+      <uofx-form-error-tip [control]="validationForm.controls.requiredText"
+        requiredText="此欄位為必填。"></uofx-form-error-tip>
+    </div>
+    <div class="example-field">
+      <label for="components-lab-form-non-blank" class="d-block">必填且不能只輸入空白</label>
+      <input id="components-lab-form-non-blank" pInputText class="width-100" formControlName="nonBlankText">
+      <uofx-form-error-tip [control]="validationForm.controls.nonBlankText"
+        requiredText="請輸入文字，不能只填空白。"></uofx-form-error-tip>
+    </div>
+  </form>
+  <uofx-button mode="u-btn-second" (click)="validateForm()">驗證表單</uofx-button>
+
+  <h3 class="text-14 font-weight-600 margin-top-3x">紅底色條列式錯誤訊息方塊</h3>
+  <p><code>uofx-error-block</code> 會條列目前的錯誤</p>
+  <uofx-error-block [uofErrorI18nKeys]="transErrorCodes" [showHeader]="true">
+  </uofx-error-block>
+  }
+  <!-- #endregion error-message -->
+  <!-- #region css -->
+  @case ('css') {
+  <p>使用 <code>d-flex</code>，搭配 <code>flex-row</code> 或 <code>flex-column</code> 切換方向。</p>
+  <uofx-button mode="u-btn-second" (click)="stacked = !stacked">
+    {{ stacked ? '改為橫向排列' : '改為直向排列' }}
+  </uofx-button>
+  <div class="css-preview d-flex margin-top-2x" [class.flex-row]="!stacked" [class.flex-column]="stacked">
+    <span class="padding bg-gr-50 font-weight-600">區塊一</span>
+    <span class="padding bg-gr-50 font-weight-600">區塊二</span>
+  </div>
+
+  <h3 class="text-14 font-weight-600 margin-top-3x">共用表格</h3>
+  <p>一列有四欄；使用 <code>colspan="3"</code> 讓內容橫跨後三欄。</p>
+  <div class="fw-control">
+    <table class="width-100" aria-label="共用表格範例">
+      <tbody>
+        <tr>
+          <th scope="row">欄位一</th>
+          <td>內容一</td>
+          <th scope="row">欄位二</th>
+          <td>內容二</td>
+        </tr>
+        <tr>
+          <th scope="row">合併儲存格</th>
+          <td colspan="3">這一格橫跨三欄。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  }
+  <!-- #endregion css -->
+  }
+</ng-template>

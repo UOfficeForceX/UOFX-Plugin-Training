@@ -1,0 +1,1 @@
+{"ProgramName":"[欄位串接外部(互動)]依類別取得產品清單","Descr":null,"Params":[{"SqlParam":"CategoryItem","ParamName":"產品類別","ParamType":3,"ParamSource":{"SourceType":2,"SourceOption1":null,"SourceOption2":null,"ConstValue":null}}],"ProgramType":1,"ApiUrl":"api/northwind/products/by-category/","Method":1,"ReturnValue":null,"SqlCmd":null,"Code":"TrainingAPI"}

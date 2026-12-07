@@ -1,0 +1,33 @@
+{
+    "externalConnection": [
+        {
+            "code": "TrainingAPI",
+            "connectionName": "請輸入連線名稱",
+            "ConnectionType": "API",
+            "APIHost": "請輸入API主機位置",
+            "APIKey": "SampleAdvanced",
+            "APIHeaders": [
+                {
+                    "key": "x-ClientId",
+                    "value": "clientId",
+                    "description": ""
+                },
+                {
+                    "key": "x-Timestamp",
+                    "value": "UofxGetUnixTimeMilliseconds()",
+                    "description": ""
+                },
+                {
+                    "key": "x-Nonce",
+                    "value": "UofxGetGuid()",
+                    "description": ""
+                },
+                {
+                    "key": "x-Signature",
+                    "value": "UofxEncrypt(\"{x-ClientId}{x-Timestamp}{x-Nonce}\", \"HMACSHA512\")",
+                    "description": ""
+                }
+            ]
+        }
+    ]
+}

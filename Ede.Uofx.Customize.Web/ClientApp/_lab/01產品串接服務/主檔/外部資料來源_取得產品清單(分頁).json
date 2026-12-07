@@ -1,0 +1,1 @@
+{"ProgramName":"[資料表格]取得產品清單(分頁)","Descr":null,"Params":[{"SqlParam":"PageInfo","ParamName":"資料表格","ParamType":3,"ParamSource":{"SourceType":2,"SourceOption1":null,"SourceOption2":null,"ConstValue":null}}],"ProgramType":1,"ApiUrl":"api/northwind/products/by-page","Method":1,"ReturnValue":null,"SqlCmd":null,"Code":"TrainingAPI"}

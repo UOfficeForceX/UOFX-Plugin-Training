@@ -1,0 +1,71 @@
+<div class="uofx-layout has-sider">
+  <aside class="uofx-layout-sider left-panel fixed-290">
+    <ng-container *ngTemplateOutlet="tLeft"></ng-container>
+  </aside>
+
+  <div class="uofx-layout-content bg-white padding-vertical padding-horizontal-3x">
+    <div class="row">
+      <div class="padding-vertical-2x padding-left-2x col-12">
+        <uofx-breadcrumb [items]="breadCrumbItems"></uofx-breadcrumb>
+      </div>
+    </div>
+    <ng-container *ngTemplateOutlet="exampleContent"></ng-container>
+  </div>
+</div>
+
+<ng-template #tLeft>
+  <div class="uofx-layout height-100">
+    <div class="uofx-layout-header">
+      <h2 id="complete-menu-title" class="text-d-t3 font-weight-600 padding-2x" style="margin: 0">共用元件Lab(範例)</h2>
+      <div class="uofx-horizontal-divider" style="margin: 0"></div>
+    </div>
+    <div class="uofx-layout-content">
+      <p-menu [model]="menuItems" styleClass="bg-gr-50" ariaLabelledBy="complete-menu-title">
+        <ng-template let-item pTemplate="item">
+          <a class="p-menuitem-link" tabindex="-1" [class.selected]="selectedExample === item"
+            [attr.aria-current]="selectedExample === item ? 'true' : null" (click)="selectedExample = item">
+            <span class="u-list-text">{{ item.label }}</span>
+          </a>
+        </ng-template>
+      </p-menu>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #exampleContent>
+  <h2 class="text-d-t3 font-weight-600">{{ selectedExample.label }}</h2>
+  @switch (selectedExample.id) {
+    <!-- #region settings -->
+    @case ('login-user-info') {
+    }
+    <!-- #endregion settings -->
+    <!-- #region button -->
+    @case ('button') {
+    }
+    <!-- #endregion button -->
+    <!-- #region dialog -->
+    @case ('dialog') {
+    }
+    <!-- #endregion dialog -->
+    <!-- #region date-picker -->
+    @case ('date-picker') {
+    }
+    <!-- #endregion date-picker -->
+    <!-- #region user-select -->
+    @case ('user-select') {
+    }
+    <!-- #endregion user-select -->
+    <!-- #region file-upload -->
+    @case ('file-upload') {
+    }
+    <!-- #endregion file-upload -->
+    <!-- #region error-message -->
+    @case ('error-message') {
+    }
+    <!-- #endregion error-message -->
+    <!-- #region css -->
+    @case ('css') {
+    }
+    <!-- #endregion css -->
+  }
+</ng-template>

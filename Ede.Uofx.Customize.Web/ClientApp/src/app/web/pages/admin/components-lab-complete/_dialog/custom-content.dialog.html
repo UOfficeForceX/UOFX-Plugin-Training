@@ -1,0 +1,17 @@
+<p-dialog #pDialog [(visible)]="visible">
+  <ng-template pTemplate="header">
+    <uofx-dialog-header>自訂視窗內容</uofx-dialog-header>
+  </ng-template>
+  <ng-template pTemplate="content">
+    <uofx-dialog-body>
+      <label class="padding">文字</label>
+      <input pInputText class="width-100" [(ngModel)]="text">
+    </uofx-dialog-body>
+  </ng-template>
+  <ng-template pTemplate="footer">
+    <uofx-dialog-footer>
+      <uofx-button mode="u-btn-cancel" (click)="close()">取消</uofx-button>
+      <uofx-button mode="u-btn-primary" (click)="close(text)">回傳內容</uofx-button>
+    </uofx-dialog-footer>
+  </ng-template>
+</p-dialog>

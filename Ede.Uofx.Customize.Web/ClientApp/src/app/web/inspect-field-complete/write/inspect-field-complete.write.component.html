@@ -1,0 +1,59 @@
+<div>
+  <uofx-form-field-name [name]="name" [required]="required">
+  </uofx-form-field-name>
+</div>
+<div class="fw-control">
+  <!--外掛欄位內容-->
+  <table [formGroup]="form">
+    <tr>
+      <th>
+        <span [attr.uofx-required]="editable ? true : null">檢驗產品</span>
+      </th>
+      <td>
+        <input pInputText class="width-100" formControlName="inspProduct" />
+        <uofx-form-error-tip [control]="form.controls.inspProduct"></uofx-form-error-tip>
+      </td>
+    </tr>
+    <tr>
+      <th><span [attr.uofx-required]="editable ? true : null">檢驗數量</span></th>
+      <td>
+        <p-inputNumber formControlName="inspQuantity"></p-inputNumber>
+        <uofx-form-error-tip [control]="form.controls.inspQuantity" rangeText="檢驗數量不可為0"></uofx-form-error-tip>
+      </td>
+    </tr>
+    <tr>
+      <th>檢驗結果</th>
+      <td>
+        <p-dropdown [options]="inspResults" optionLabel="name" optionValue="code" styleClass="width-100" filter="true"
+          filterBy="name" formControlName="inspResult"></p-dropdown>
+      </td>
+    </tr>
+    <tr>
+      <th><span>檢驗日期</span></th>
+      <td>
+        <uofx-date-picker formControlName="inspDate" [enableTime]="true"></uofx-date-picker>
+      </td>
+    </tr>
+    <tr>
+      <th><span>檢驗人員</span></th>
+      <td>
+        <uofx-user-select [types]="types" [corpId]="corpId" formControlName="inspector"></uofx-user-select>
+      </td>
+    </tr>
+    <tr>
+      <th><span>檢驗報告</span></th>
+      <td>
+        <uofx-file-upload #attachmentUpload formControlName="inspReport" [module]="'Plugin'"
+          [pluginCode]="pluginCode"></uofx-file-upload>
+        <uofx-form-error-tip [control]="form.controls.inspReport">
+          <span *ngIf="form.controls.inspReport.hasError('fileUploading')">
+            檔案正在上傳，請等待上傳完成後再送出
+          </span>
+        </uofx-form-error-tip>
+      </td>
+    </tr>
+  </table>
+  <div class="fw-descr" *ngIf="showDescr && descr">
+    {{ descr }}
+  </div>
+</div>

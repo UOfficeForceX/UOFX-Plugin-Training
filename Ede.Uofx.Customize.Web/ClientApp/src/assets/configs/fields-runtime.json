@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../node_modules/@uofx/plugin/schema/fields-runtime.schema.json",
+  "sampleField": {
+    "exposedModule": "./HelloWorld",
+    "moduleName": "HelloWorldModule",
+    "app": {
+      "exposedModule": "./HelloWorld",
+      "moduleName": "FieldHelloWorldAppModule"
+    }
+  },
+  "anotherField": {
+    "exposedModule": "./AdvancedField",
+    "moduleName": "AdvancedFieldModule",
+    "app": {
+      "exposedModule": "./AdvancedField",
+      "moduleName": "FieldAdvancedAppModule"
+    }
+  },
+  "inspectFieldComplete": {
+    "exposedModule": "./InspectFieldComplete",
+    "moduleName": "InspectFieldCompleteModule",
+    "app": {}
+  }
+}
